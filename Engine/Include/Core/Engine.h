@@ -20,6 +20,9 @@ private:
     friend EngineVisitor;
 
     void EventWindowClose();
+    void EventWindowResized(sf::Vector2u size);
+    void EventFocusLost();
+    void EventFocusGained();
 };
 
 

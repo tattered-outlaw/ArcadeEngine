@@ -1,11 +1,20 @@
 ﻿#include "Core/Engine.h"
 
+#include "Utils/Log.h"
 #include "Core/EngineConfig.h"
 
 Engine::Engine() :
-    window_(sf::VideoMode(sf::Vector2u(gConfig.windowSize)), gConfig.windowTitle, sf::Style::Titlebar | sf::Style::Close)
+    window_(sf::VideoMode(sf::Vector2u(gConfig.windowSize)), gConfig.windowTitle, 
+        sf::Style::Titlebar | sf::Style::Close)
 {
     window_.setIcon(sf::Image("Content/Textures/Icon.png"));
+
+    if (gConfig.disableSfmlLogs)
+    {
+        sf::err().rdbuf(nullptr);
+    }
+
+    LOG_INFO("Window created");
 }
 
 bool Engine::IsRunning() const
@@ -32,4 +41,20 @@ void Engine::Render()
 void Engine::EventWindowClose()
 {
     window_.close();
+    LOG_INFO("Window closed");
+}
+
+void Engine::EventWindowResized(sf::Vector2u size)
+{
+    LOG_INFO("Window resized to: {}x{}", size.x, size.y);
+}
+
+void Engine::EventFocusLost()
+{
+    LOG_INFO("Focus lost");
+}
+
+void Engine::EventFocusGained()
+{
+    LOG_INFO("Focus gained");
 }
