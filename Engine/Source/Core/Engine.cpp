@@ -1,7 +1,9 @@
 ﻿#include "Core/Engine.h"
 
+#include "Core/EngineConfig.h"
+
 Engine::Engine() :
-    window_(sf::VideoMode({800, 800}), "Arcade Engine", sf::Style::Titlebar | sf::Style::Close)
+    window_(sf::VideoMode(sf::Vector2u(gConfig.windowSize)), gConfig.windowTitle, sf::Style::Titlebar | sf::Style::Close)
 {
     window_.setIcon(sf::Image("Content/Textures/Icon.png"));
 }
