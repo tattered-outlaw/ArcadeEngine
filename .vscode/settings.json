@@ -1,0 +1,13 @@
+﻿{
+    "files.autoSave":  "afterDelay",
+    "workbench.editor.showTabs":  "single",
+    "git.ignoredRepositories":  [
+                                    "C:/Users/corco/dev/cpp/arcade/Build/_deps/flac-src",
+                                    "C:/Users/corco/dev/cpp/arcade/Build/_deps/freetype-src",
+                                    "C:/Users/corco/dev/cpp/arcade/Build/_deps/ogg-src",
+                                    "C:/Users/corco/dev/cpp/arcade/Build/_deps/sfml-src",
+                                    "C:/Users/corco/dev/cpp/arcade/Build/_deps/vorbis-src"
+                                ],
+    "C_Cpp.default.configurationProvider":  "ms-vscode.cmake-tools",
+    "cmake.buildDirectory":  "${workspaceFolder}/Build"
+}
