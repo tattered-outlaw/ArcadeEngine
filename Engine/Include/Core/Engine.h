@@ -2,6 +2,8 @@
 
 #include <SFML/Graphics.hpp>
 
+#include "Core/EngineVisitor.h"
+
 class Engine
 {
 private:
@@ -13,6 +15,11 @@ public:
     void ProcessEvents();
     void Update();
     void Render();
+
+private:
+    friend EngineVisitor;
+
+    void EventWindowClose();
 };
 
 

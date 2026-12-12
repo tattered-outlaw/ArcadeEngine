@@ -13,22 +13,21 @@ bool Engine::IsRunning() const
 
 void Engine::ProcessEvents()
 {
-    while (const auto event = window_.pollEvent())
-    {
-        if (event->is<sf::Event::Closed>())
-        {
-            window_.close();
-        }
-    }
+    window_.handleEvents(EngineVisitor{*this});
 }
 
 void Engine::Update()
 {
 }
 
-void Engine::Render()
+void Engine::Render() 
 {
     window_.clear();
 
     window_.display();
+}
+
+void Engine::EventWindowClose()
+{
+    window_.close();
 }
