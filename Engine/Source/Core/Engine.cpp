@@ -29,6 +29,7 @@ void Engine::ProcessEvents()
 
 void Engine::Update()
 {
+    context_.time.Update();
 }
 
 void Engine::Render() 
