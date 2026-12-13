@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 #include <SFML/System/Vector2.hpp>
 #include <SFML/System/Time.hpp>
@@ -11,6 +11,7 @@ struct EngineConfig
     sf::Vector2f windowSize;
     bool disableSfmlLogs;
     sf::Time maximumDeltaTime;
+    float globalVolume;
 
     EngineConfig();
 };
