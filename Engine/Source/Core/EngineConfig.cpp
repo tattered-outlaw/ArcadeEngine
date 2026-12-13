@@ -15,6 +15,7 @@ EngineConfig::EngineConfig()
     windowSize = {json["windowSize"][0],json["windowSize"][1]};
     disableSfmlLogs = json["disableSfmlLogs"];
     maximumDeltaTime = sf::seconds(json["maximumDeltaTime"]);
-    globalVolume = json["globalVolume"];
+    globalVolume = json["globalVolume"] ;
+    backgroundColor = {json["backgroundColor"][0], json["backgroundColor"][1], json["backgroundColor"][2]};
     
 }
