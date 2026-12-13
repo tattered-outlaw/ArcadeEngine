@@ -8,6 +8,7 @@ Engine::Engine() :
         sf::Style::Titlebar | sf::Style::Close)
 {
     window_.setIcon(sf::Image("Content/Textures/Icon.png"));
+    window_.setKeyRepeatEnabled(false);
 
     if (gConfig.disableSfmlLogs)
     {
@@ -60,4 +61,14 @@ void Engine::EventFocusLost()
 void Engine::EventFocusGained()
 {
     LOG_INFO("Focus gained");
+}
+
+void Engine::EventGamepadConnected(int id)
+{
+    LOG_INFO("Gamepad {} connected", id);
+}
+
+void Engine::EventGamepadDisconnected(int id)
+{
+    LOG_INFO("Gamepad {} disconnected", id);
 }
