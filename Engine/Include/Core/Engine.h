@@ -27,6 +27,5 @@ private:
     void EventFocusGained();
     void EventGamepadConnected(int id);
     void EventGamepadDisconnected(int id);
+    void EventWindowScreenshot() const;
 };
-
-

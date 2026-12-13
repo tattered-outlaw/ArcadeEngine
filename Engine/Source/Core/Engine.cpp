@@ -5,7 +5,8 @@
 
 Engine::Engine() :
     window_(sf::VideoMode(sf::Vector2u(gConfig.windowSize)), gConfig.windowTitle, 
-        sf::Style::Titlebar | sf::Style::Close)
+            sf::Style::Titlebar | sf::Style::Close),
+        context_(window_)
 {
     window_.setIcon(sf::Image("Content/Textures/Icon.png"));
     window_.setKeyRepeatEnabled(false);
@@ -75,3 +76,9 @@ void Engine::EventGamepadDisconnected(int id)
 {
     LOG_INFO("Gamepad {} disconnected", id);
 }
+
+void Engine::EventWindowScreenshot() const
+{
+    context_.screenshot.Take();
+}
+
