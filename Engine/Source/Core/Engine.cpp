@@ -29,7 +29,11 @@ bool Engine::IsRunning() const
 
 void Engine::ProcessEvents()
 {
-    window_.handleEvents(EngineVisitor{*this});
+    while (const auto event = window_.pollEvent())
+    {
+        event->visit(EngineVisitor{*this});
+        context_.gui.ProcessEvent(*event);
+    }
 }
 
 void Engine::Update()
@@ -45,6 +49,7 @@ void Engine::Render()
     context_.renderer.BeginDrawing();
     window_.draw(sf::Sprite(context_.renderer.FinishDrawing()));
 
+    context_.gui.Render();
     context_.cursor.Render();
 
     window_.display();
