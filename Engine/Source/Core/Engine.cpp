@@ -22,6 +22,7 @@ Engine::Engine() :
     }
 
     context_.audio.SetGlobalVolume(gConfig.globalVolume);
+    context_.scenes.ChangeScene("Bounce");
 
     LOG_INFO("Window created");
 }
