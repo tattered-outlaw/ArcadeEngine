@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 #include <SFML/Graphics.hpp>
 
@@ -28,4 +28,7 @@ private:
     void EventGamepadConnected(int id);
     void EventGamepadDisconnected(int id);
     void EventWindowScreenshot() const;
+    void EventSceneChange(const std::string& name);
+    void EventSceneRestart();
+    void EventSceneMenuReturn();
 };
