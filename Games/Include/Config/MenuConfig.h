@@ -8,7 +8,7 @@ namespace Menu
 {
     const std::array BUTTONS_NAMES =
     {
-        "Bounce", "Clicker", "Memory Card", "Tic Tac Toe", "Minesweeper", "Runner", "Tetris", "Pong", "Breakout", "Flappy Bird", "Space Invaders", "Puzzle", "Snake"
+        "Bounce", "Clicker", "Memory Card", "Tic Tac Toe", "Minesweeper", "Runner", "Tetris", "Pong", "Breakout", "Flappy Bird", "Space Invaders", "Puzzle", "Snake", "Mine Storm"
     };
 
     const int BUTTONS_PER_ROW = 4;
@@ -81,6 +81,12 @@ namespace Menu
             Left: Left / A / Stick X- / POV X-
             Right: Right / D / Stick X+ / POV X+
             Up: Up / W / Stick Y- / POV Y+
-            Down: Down / S / Stick Y+ / POV Y-)"
+            Down: Down / S / Stick Y+ / POV Y-)",
+
+        R"(Mine Storm
+            Rotate Left: Left / A / Stick X-
+            Rotate Right: Right / D / Stick X+
+            Thrust: Up / W / Gamepad R2
+            Shoot: Space / Gamepad South)"
     };
 }
