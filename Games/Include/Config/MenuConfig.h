@@ -8,7 +8,7 @@ namespace Menu
 {
     const std::array BUTTONS_NAMES =
     {
-        "Bounce", "Clicker", "Memory Card", "Tic Tac Toe", "Minesweeper", "Runner", "Tetris", "Pong", "Breakout", "Flappy Bird", "Space Invaders", "Puzzle"
+        "Bounce", "Clicker", "Memory Card", "Tic Tac Toe", "Minesweeper", "Runner", "Tetris", "Pong", "Breakout", "Flappy Bird", "Space Invaders", "Puzzle", "Snake"
     };
 
     const int BUTTONS_PER_ROW = 4;
@@ -75,6 +75,12 @@ namespace Menu
         R"(Puzzle
             Keyboard: Arrow Keys
             Gamepad: D-Pad / Stick
-            Each press shifts tiles)"
+            Each press shifts tiles)",
+
+        R"(Snake
+            Left: Left / A / Stick X- / POV X-
+            Right: Right / D / Stick X+ / POV X+
+            Up: Up / W / Stick Y- / POV Y+
+            Down: Down / S / Stick Y+ / POV Y-)"
     };
 }
