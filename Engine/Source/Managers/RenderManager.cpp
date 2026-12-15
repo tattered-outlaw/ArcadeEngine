@@ -9,7 +9,7 @@
 #include "Utils/Verify.h"
 
 RenderManager::RenderManager() :
-    target_(sf::Vector2u(gConfig.windowSize)),
+    target_(sf::Vector2u(gConfig.windowSize), sf::ContextSettings{.antiAliasingLevel = gConfig.antiAliasingLevel}),
     backgroundTexture_("Content/Textures/Background.png"),
     background_(gConfig.windowSize)
 {

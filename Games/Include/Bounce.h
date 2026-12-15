@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Types/BounceTypes.h"
+#include "BounceImpactParticles.h"
 
 namespace Bounce
 {
@@ -9,6 +10,7 @@ namespace Bounce
     private:
         Paddle paddle;
         std::vector<Ball> balls;
+        ImpactParticles impactParticles_;
         Cooldown ballSpawnCooldown;
         Stats stats;
         sf::RectangleShape background;

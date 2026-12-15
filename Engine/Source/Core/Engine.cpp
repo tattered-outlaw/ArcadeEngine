@@ -1,4 +1,4 @@
-﻿#include "Core/Engine.h"
+#include "Core/Engine.h"
 
 #include "Utils/Log.h"
 #include "Core/EngineConfig.h"
@@ -14,6 +14,7 @@ Engine::Engine() :
 {
     window_.setIcon(sf::Image("Content/Textures/Icon.png"));
     window_.setKeyRepeatEnabled(false);
+    window_.setFramerateLimit(gConfig.frameRateLimit);
     window_.setMouseCursorVisible(false);
 
     if (gConfig.disableSfmlLogs)

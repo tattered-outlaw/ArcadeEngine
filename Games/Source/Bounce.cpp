@@ -1,4 +1,37 @@
-﻿#include "Bounce.h"
+#include "Bounce.h"
+
+#include <algorithm>
+#include <cmath>
+#include <numbers>
+
+namespace
+{
+    sf::ConvexShape RoundedRectangle(sf::Vector2f size, float radius)
+    {
+        radius = std::clamp(radius, 0.f, std::min(size.x, size.y) * 0.5f);
+        const sf::Vector2f centres[] = {
+            {size.x - radius, radius},
+            {size.x - radius, size.y - radius},
+            {radius, size.y - radius},
+            {radius, radius}
+        };
+
+        constexpr unsigned int segments = 12;
+        sf::ConvexShape rectangle(4 * (segments + 1));
+        for (unsigned int corner = 0; corner < 4; ++corner)
+        {
+            for (unsigned int point = 0; point <= segments; ++point)
+            {
+                const float angle = (static_cast<float>(corner) - 1.f
+                    + static_cast<float>(point) / segments) * std::numbers::pi_v<float> * 0.5f;
+                rectangle.setPoint(corner * (segments + 1) + point,
+                    centres[corner] + sf::Vector2f(std::cos(angle), std::sin(angle)) * radius);
+            }
+        }
+        return rectangle;
+    }
+}
+
 
 using namespace Bounce;
 
@@ -21,19 +54,25 @@ void Game::InitPaddle()
     paddle.shape.setSize(PADDLE_SIZE);
     paddle.shape.setOrigin(paddle.shape.getGeometricCenter());
 
+    paddle.body = RoundedRectangle(PADDLE_SIZE, PADDLE_CORNER_RADIUS);
+    paddle.body.setFillColor(PADDLE_COLOR);
+    paddle.highlight = RoundedRectangle({PADDLE_SIZE.x - 2.f * PADDLE_CORNER_RADIUS,
+                                         PADDLE_SIZE.y * 0.12f}, PADDLE_SIZE.y * 0.06f);
+    paddle.highlight.setFillColor(PADDLE_HIGHLIGHT_COLOR);
     paddle.speed = PADDLE_SPEED;
 }
 
 void Game::InitStats()
 {
     stats.scoreText.setFillColor(STATS_SCORE_TEXT_COLOR);
-    stats.scoreText.setPosition({10, 10});
+    stats.scoreText.setPosition({24.f, 20.f});
+    stats.scoreText.setCharacterSize(STATS_SCORE_TEXT_SIZE);
 
     stats.highScoreText.setFillColor(STATS_HIGH_SCORE_TEXT_COLOR);
-    stats.highScoreText.setPosition({10, 60});
+    stats.highScoreText.setPosition({gConfig.windowSize.x * 0.5f, 24.f});
+    stats.highScoreText.setCharacterSize(STATS_SECONDARY_TEXT_SIZE);
 
-    stats.livesText.setFillColor(STATS_LIVES_TEXT_COLOR);
-    stats.livesText.setPosition({10, 110});
+    stats.lifeIndicator.setOrigin(stats.lifeIndicator.getGeometricCenter());
 }
 
 void Game::InitBackground()
@@ -61,6 +100,7 @@ void Game::Start()
     BindInputs();
 
     balls.clear();
+    impactParticles_.Clear();
 
     StartPaddle();
     StartStats();
@@ -90,9 +130,10 @@ void Game::StartStats()
 
     stats.highScore = ctx.save.Get<int>(STATS_HIGH_SCORE_KEY);
     stats.highScoreText.setString("High: " + std::to_string(stats.highScore));
+    const auto highScoreBounds = stats.highScoreText.getLocalBounds();
+    stats.highScoreText.setOrigin({highScoreBounds.position.x + highScoreBounds.size.x * 0.5f, 0.f});
 
     stats.lives = PADDLE_LIVES;
-    stats.livesText.setString("Lives: " + std::to_string(stats.lives));
 }
 
 void Game::StartMusic()
@@ -111,6 +152,7 @@ void Game::Update()
     UpdatePaddle();
     UpdateBalls();
 
+    impactParticles_.Update(ctx.time.GetDeltaTime());
     HandleCollisions();
 }
 
@@ -166,9 +208,18 @@ void Game::EventBallSpawn()
 
     ball.shape.setFillColor(BALL_COLOR);
     ball.shape.setRadius(BALL_RADIUS);
+    ball.shape.setPointCount(BALL_POINT_COUNT);
     ball.shape.setOrigin(ball.shape.getGeometricCenter());
     ball.shape.setPosition(gConfig.windowSize.componentWiseMul({0.50f, 0.25f}));
 
+    ball.glow = sf::CircleShape(BALL_RADIUS * 1.4f, BALL_POINT_COUNT);
+    ball.glow.setOrigin(ball.glow.getGeometricCenter());
+    ball.glow.setFillColor(BALL_GLOW_COLOR);
+
+    ball.highlight = sf::CircleShape(BALL_RADIUS * 0.25f, BALL_POINT_COUNT);
+    ball.highlight.setOrigin(ball.highlight.getGeometricCenter());
+    ball.highlight.setScale({1.f, 0.65f});
+    ball.highlight.setFillColor(BALL_HIGHLIGHT_COLOR);
     ball.direction = {1, ctx.random.Angle(sf::Angle::Zero, sf::degrees(360))};
     ball.speed = BALL_SPEED;
 }
@@ -176,7 +227,6 @@ void Game::EventBallSpawn()
 void Game::EventBallsMissed(int ballsMissed)
 {
     stats.lives -= ballsMissed;
-    stats.livesText.setString("Lives: " + std::to_string(stats.lives));
 
     if (stats.lives <= 0)
     {
@@ -208,6 +258,7 @@ void Game::ResolveCollisionPaddleBall(Ball& ball)
 {
     ball.direction.y *= -1;
     bounceSound.play();
+    impactParticles_.Emit({ball.shape.getGlobalBounds().getCenter().x, paddle.shape.getGlobalBounds().position.y});
 
     stats.score++;
     stats.scoreText.setString("Score: " + std::to_string(stats.score));
@@ -229,16 +280,49 @@ void Game::Render() const
 {
     ctx.renderer.Draw(background);
 
-    ctx.renderer.Draw(paddle.shape);
+    const sf::Vector2f paddleTopLeft = paddle.shape.getPosition() - paddle.shape.getOrigin();
+    auto paddleBody = paddle.body;
+    paddleBody.setPosition(paddleTopLeft);
+    auto paddleShadow = paddleBody;
+    paddleShadow.move(SHADOW_OFFSET);
+    paddleShadow.setFillColor(SHADOW_COLOR);
+    ctx.renderer.Draw(paddleShadow);
+    ctx.renderer.Draw(paddleBody);
+
+    auto paddleHighlight = paddle.highlight;
+    paddleHighlight.setPosition(paddleTopLeft + sf::Vector2f(PADDLE_CORNER_RADIUS, PADDLE_SIZE.y * 0.12f));
+    ctx.renderer.Draw(paddleHighlight);
 
     for (const auto& ball : balls)
     {
+        auto shadow = ball.shape;
+        shadow.move(SHADOW_OFFSET);
+        shadow.setFillColor(SHADOW_COLOR);
+        ctx.renderer.Draw(shadow);
+        auto glow = ball.glow;
+        glow.setPosition(ball.shape.getPosition());
+        ctx.renderer.Draw(glow);
         ctx.renderer.Draw(ball.shape);
+
+        auto highlight = ball.highlight;
+        highlight.setPosition(ball.shape.getPosition() + sf::Vector2f(-BALL_RADIUS * 0.3f, -BALL_RADIUS * 0.35f));
+        ctx.renderer.Draw(highlight);
     }
+
+    impactParticles_.Draw(ctx.renderer);
 
     ctx.renderer.Draw(stats.scoreText);
     ctx.renderer.Draw(stats.highScoreText);
-    ctx.renderer.Draw(stats.livesText);
+    auto indicator = stats.lifeIndicator;
+    const float spacing = 2.f * LIFE_INDICATOR_RADIUS + LIFE_INDICATOR_GAP;
+    for (int i = 0; i < PADDLE_LIVES; ++i)
+    {
+        indicator.setFillColor(i < stats.lives ? LIVES_INDICATOR_COLOR : LOST_LIFE_INDICATOR_COLOR);
+        indicator.setPosition({gConfig.windowSize.x - 24.f - LIFE_INDICATOR_RADIUS
+                                  - (PADDLE_LIVES - 1 - i) * spacing,
+                               38.f});
+        ctx.renderer.Draw(indicator);
+    }
 }
 
 void Game::OnPause(bool paused)
