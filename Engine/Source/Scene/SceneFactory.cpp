@@ -8,6 +8,7 @@
 #include "Minesweeper.h"
 #include "Runner.h"
 #include "Tetris.h"
+#include "Pong.h"
 
 namespace SceneFactory
 {
@@ -23,6 +24,7 @@ namespace SceneFactory
         scenes.emplace("Minesweeper", std::make_unique<Minesweeper::Game>(context));
         scenes.emplace("Runner", std::make_unique<Runner::Game>(context));
         scenes.emplace("Tetris", std::make_unique<Tetris::Game>(context));
+        scenes.emplace("Pong", std::make_unique<Pong::Game>(context));
 
         return scenes;
     }
