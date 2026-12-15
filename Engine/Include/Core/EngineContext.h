@@ -10,6 +10,7 @@
 #include "Managers/AudioManager.h"
 #include "Managers/InputManager.h"
 #include "Managers/RenderManager.h"
+#include "Managers/RenderManager3D.h"
 #include "Managers/ScreenshotManager.h"
 #include "Managers/CursorManager.h"
 #include "Managers/GuiManager.h"
@@ -25,6 +26,7 @@ struct EngineContext
     AudioManager audio;
     InputManager input;
     RenderManager renderer;
+    RenderManager3D renderer3D;
     ScreenshotManager screenshot;
     CursorManager cursor;
     GuiManager gui;
