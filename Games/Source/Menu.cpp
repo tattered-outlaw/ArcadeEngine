@@ -51,6 +51,10 @@ void Game::InitButton(Button& button, sf::FloatRect bounds, std::string name)
     button.shape.setPosition(bounds.position);
 
     button.name = name;
+    if (name == "Minesweeper")
+    {
+        name = "Mine Sweeper";
+    }
     std::ranges::replace(name, ' ', '\n');
 
     button.text.setFillColor(BUTTON_TEXT_COLOR);
