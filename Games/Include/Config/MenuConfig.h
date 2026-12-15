@@ -103,6 +103,14 @@ namespace Menu
             Adventure: Q / Gamepad North
             Zoom In: Gamepad R3
             Zoom Out: Gamepad L3
-            Click: Mouse Left / Gamepad South)"
+            Click: Mouse Left / Gamepad South
+
+        Adventure
+            Move: A / D / Stick X
+            Sprint: Left Shift / Gamepad L2
+            Jump: W / Gamepad R1
+            Climb: W / Gamepad R1
+            Shoot: Mouse Left / Gamepad R2
+            Force Field: Mouse Middle / Gamepad R3)"
     };
 }

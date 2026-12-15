@@ -17,6 +17,7 @@
 #include "MineStorm.h"
 #include "TowerDefense.h"
 #include "LevelEditor.h"
+#include "Adventure.h"
 
 namespace SceneFactory
 {
@@ -41,6 +42,7 @@ namespace SceneFactory
         scenes.emplace("Mine Storm", std::make_unique<MineStorm::Game>(context));
         scenes.emplace("Tower Defense", std::make_unique<TowerDefense::Game>(context));
         scenes.emplace("Level Editor", std::make_unique<LevelEditor::Game>(context));
+        scenes.emplace("Adventure", std::make_unique<Adventure::Game>(context));
 
         return scenes;
     }
