@@ -10,6 +10,7 @@
 #include <optional>
 
 #include "Graphics/3D/Model.h"
+#include "Graphics/3D/Skybox.h"
 
 class ResourceManager
 {
@@ -19,8 +20,10 @@ private:
     std::unordered_map<std::string, sf::Font> fonts_;
 
     std::unordered_map<std::string, Model> models_;
+    std::unordered_map<std::string, Skybox> skyboxes_;
 
 public:
+    Skybox* FetchSkybox(const std::string& folder);
     Model* FetchModel(const std::string& filename);
     sf::Texture* FetchTexture(const std::string& filename);
     sf::SoundBuffer* FetchSound(const std::string& filename);

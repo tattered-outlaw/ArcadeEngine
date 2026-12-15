@@ -71,3 +71,18 @@ Model* ResourceManager::FetchModel(const std::string& filename)
 }
 
 
+Skybox* ResourceManager::FetchSkybox(const std::string& folder)
+{
+    if (!skyboxes_.contains(folder))
+    {
+        if (!SkyboxLoader::Load(skyboxes_[folder], "Content/Skyboxes/" + folder))
+        {
+            LOG_ERROR("Failed to load skybox: {}", folder);
+            return nullptr;
+        }
+    }
+
+    return &skyboxes_.at(folder);
+}
+
+
