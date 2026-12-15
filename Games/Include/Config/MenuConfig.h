@@ -8,7 +8,7 @@ namespace Menu
 {
     const std::array BUTTONS_NAMES =
     {
-        "Bounce", "Clicker", "Memory Card", "Tic Tac Toe", "Minesweeper", "Runner", "Tetris", "Pong", "Breakout", "Flappy Bird", "Space Invaders", "Puzzle", "Snake", "Mine Storm"
+        "Bounce", "Clicker", "Memory Card", "Tic Tac Toe", "Minesweeper", "Runner", "Tetris", "Pong", "Breakout", "Flappy Bird", "Space Invaders", "Puzzle", "Snake", "Mine Storm", "Tower Defense"
     };
 
     const int BUTTONS_PER_ROW = 4;
@@ -87,6 +87,11 @@ namespace Menu
             Rotate Left: Left / A / Stick X-
             Rotate Right: Right / D / Stick X+
             Thrust: Up / W / Gamepad R2
-            Shoot: Space / Gamepad South)"
+            Shoot: Space / Gamepad South)",
+
+        R"(Tower Defense
+            Place: Mouse Left / Gamepad South
+            Upgrade: Mouse Left / Gamepad South
+            Toggle Preview: P / Gamepad North)"
     };
 }
