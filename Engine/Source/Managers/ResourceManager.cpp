@@ -56,3 +56,18 @@ std::optional<sf::Music> ResourceManager::FetchMusic(const std::string& filename
 
     return music;
 }
+Model* ResourceManager::FetchModel(const std::string& filename)
+{
+    if (!models_.contains(filename))
+    {
+        if (!ModelLoader::Load(models_[filename], "Content/Models/" + filename))
+        {
+            LOG_ERROR("Failed to load model: {}", filename);
+            return nullptr;
+        }
+    }
+
+    return &models_.at(filename);
+}
+
+
