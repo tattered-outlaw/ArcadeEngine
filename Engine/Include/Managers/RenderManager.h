@@ -2,6 +2,11 @@
 
 #include <SFML/Graphics.hpp>
 
+#include <vector>
+#include <memory>
+
+#include "Graphics/Effect.h"
+
 class RenderManager
 {
 private:
@@ -9,6 +14,9 @@ private:
 
     sf::Texture backgroundTexture_;
     sf::RectangleShape background_;
+
+    std::vector<std::unique_ptr<Effect>> effects_;
+    sf::RenderTexture effectsTarget_;
 
 public:
     RenderManager();

@@ -5,7 +5,7 @@
 
 Engine::Engine() :
     window_(sf::VideoMode(sf::Vector2u(gConfig.windowSize)), gConfig.windowTitle, 
-        sf::Style::Titlebar | sf::Style::Close),
+        sf::Style::Titlebar),
     context_(window_),
     scenes_(SceneFactory::CreateScenes(context_)),
     currentScene_(nullptr),
