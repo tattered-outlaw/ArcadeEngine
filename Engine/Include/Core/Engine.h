@@ -18,10 +18,12 @@ private:
 
     Overlay overlay_;
     bool cursorWasVisible_;
-    
+
 public:
     Engine();
     bool IsRunning() const;
+    bool HasFocus() const;
+    
     void ProcessEvents();
     void Update();
     void Render();
