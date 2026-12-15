@@ -5,6 +5,7 @@
 #include "Menu.h"
 #include "MemoryCard.h"
 #include "TicTacToe.h"
+#include "Minesweeper.h"
 
 namespace SceneFactory
 {
@@ -17,6 +18,7 @@ namespace SceneFactory
         scenes.emplace("Clicker", std::make_unique<Clicker::Game>(context));
         scenes.emplace("Memory Card", std::make_unique<MemoryCard::Game>(context));
         scenes.emplace("Tic Tac Toe", std::make_unique<TicTacToe::Game>(context));
+        scenes.emplace("Minesweeper", std::make_unique<Minesweeper::Game>(context));
 
         return scenes;
     }
