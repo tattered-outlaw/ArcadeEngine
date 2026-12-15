@@ -8,7 +8,7 @@ namespace Menu
 {
     const std::array BUTTONS_NAMES =
     {
-        "Bounce", "Clicker", "Memory Card", "Tic Tac Toe", "Minesweeper"
+        "Bounce", "Clicker", "Memory Card", "Tic Tac Toe", "Minesweeper", "Runner"
     };
 
     const int BUTTONS_PER_ROW = 4;
@@ -46,6 +46,11 @@ namespace Menu
 
         R"(Minesweeper
             Reveal: Mouse Left / Gamepad South
-            Toggle Flag: Mouse Right / Gamepad West)"
+            Toggle Flag: Mouse Right / Gamepad West)",
+
+        R"(Runner
+            Jump: Space / Gamepad South
+            Crouch: Left Ctrl / Gamepad West
+            Fast Fall: S / Stick Y)"
     };
 }
