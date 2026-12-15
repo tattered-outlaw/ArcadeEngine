@@ -1,4 +1,4 @@
-﻿#include "Managers/CursorManager.h"
+#include "Managers/CursorManager.h"
 
 #include <SFML/Window/Joystick.hpp>
 #include <SFML/Window/Mouse.hpp>
@@ -67,6 +67,10 @@ bool CursorManager::IsVisible() const
     return visible_;
 }
 
+void CursorManager::SetGrabbed(bool grabbed)
+{
+    window_.setMouseCursorGrabbed(grabbed);
+}
 void CursorManager::SetPosition(sf::Vector2f position)
 {
     sf::Mouse::setPosition(window_.mapCoordsToPixel(position, window_.getDefaultView()), window_);

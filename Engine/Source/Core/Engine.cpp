@@ -153,6 +153,7 @@ void Engine::EventSceneMenuReturn()
 
     context_.cursor.SetVisible(true);
     context_.cursor.SetSpeed(gConfig.cursorSpeed);
+    context_.cursor.SetGrabbed(false);
 }
 
 void Engine::EventOverlayPauseToggle()
