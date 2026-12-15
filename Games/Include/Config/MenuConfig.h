@@ -8,7 +8,7 @@ namespace Menu
 {
     const std::array BUTTONS_NAMES =
     {
-        "Bounce", "Clicker", "Memory Card"
+        "Bounce", "Clicker", "Memory Card", "Tic Tac Toe"
     };
 
     const int BUTTONS_PER_ROW = 4;
@@ -39,6 +39,9 @@ namespace Menu
             Hit: Mouse Left / Gamepad South)",
 
         R"(Memory Card
-            Reveal: Mouse Button / Gamepad Button)"
+            Reveal: Mouse Button / Gamepad Button)",
+
+        R"(Tic-Tac-Toe
+            Select: Mouse Button / Gamepad Button)"
     };
 }
