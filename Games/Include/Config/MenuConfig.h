@@ -8,7 +8,7 @@ namespace Menu
 {
     const std::array BUTTONS_NAMES =
     {
-        "Bounce", "Clicker"
+        "Bounce", "Clicker", "Memory Card"
     };
 
     const int BUTTONS_PER_ROW = 4;
@@ -36,6 +36,9 @@ namespace Menu
             Move: Left + Right Arrow / Joystick)",
         
         R"(Clicker
-            Hit: Mouse Left / Gamepad South)"
+            Hit: Mouse Left / Gamepad South)",
+
+        R"(Memory Card
+            Reveal: Mouse Button / Gamepad Button)"
     };
 }
