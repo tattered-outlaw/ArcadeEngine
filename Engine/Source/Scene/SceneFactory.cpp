@@ -18,6 +18,7 @@
 #include "TowerDefense.h"
 #include "LevelEditor.h"
 #include "Adventure.h"
+#include "SpaceFighter.h"
 
 namespace SceneFactory
 {
@@ -43,6 +44,7 @@ namespace SceneFactory
         scenes.emplace("Tower Defense", std::make_unique<TowerDefense::Game>(context));
         scenes.emplace("Level Editor", std::make_unique<LevelEditor::Game>(context));
         scenes.emplace("Adventure", std::make_unique<Adventure::Game>(context));
+        scenes.emplace("Space Fighter", std::make_unique<SpaceFighter::Game>(context));
 
         return scenes;
     }

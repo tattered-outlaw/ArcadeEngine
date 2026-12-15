@@ -8,7 +8,7 @@ namespace Menu
 {
     const std::array BUTTONS_NAMES =
     {
-        "Bounce", "Clicker", "Memory Card", "Tic Tac Toe", "Minesweeper", "Runner", "Tetris", "Pong", "Breakout", "Flappy Bird", "Space Invaders", "Puzzle", "Snake", "Mine Storm", "Tower Defense", "Level Editor"
+        "Bounce", "Clicker", "Memory Card", "Tic Tac Toe", "Minesweeper", "Runner", "Tetris", "Pong", "Breakout", "Flappy Bird", "Space Invaders", "Puzzle", "Snake", "Mine Storm", "Tower Defense", "Level Editor", "Space Fighter"
     };
 
     const int BUTTONS_PER_ROW = 4;
@@ -111,6 +111,16 @@ namespace Menu
             Jump: W / Gamepad R1
             Climb: W / Gamepad R1
             Shoot: Mouse Left / Gamepad R2
-            Force Field: Mouse Middle / Gamepad R3)"
+            Force Field: Mouse Middle / Gamepad R3)",
+
+        R"(Space Fighter
+            Move: W / S / A / D / Stick Left
+            Look: Mouse / Stick Right
+            Up: Space / Gamepad South
+            Down: Left Ctrl / Gamepad East
+            Roll: Q / E / Gamepad L1 / R1
+            Boost: Left Shift / Gamepad L2
+            Shoot: Mouse Left / Gamepad R2
+            Toggle View: C / Gamepad L3)"
     };
 }
