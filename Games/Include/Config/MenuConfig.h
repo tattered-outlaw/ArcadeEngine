@@ -8,7 +8,7 @@ namespace Menu
 {
     const std::array BUTTONS_NAMES =
     {
-        "Bounce", "Clicker", "Memory Card", "Tic Tac Toe", "Minesweeper", "Runner", "Tetris", "Pong"
+        "Bounce", "Clicker", "Memory Card", "Tic Tac Toe", "Minesweeper", "Runner", "Tetris", "Pong", "Breakout"
     };
 
     const int BUTTONS_PER_ROW = 4;
@@ -60,6 +60,9 @@ namespace Menu
             Hard Drop: Space / Gamepad South)",
 
         R"(Pong
-            Move: W / S / Stick Y)"
+            Move: W / S / Stick Y)",
+
+        R"(Breakout
+            Move: Mouse X / Stick X)"
     };
 }
