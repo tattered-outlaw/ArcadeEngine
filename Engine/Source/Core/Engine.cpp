@@ -22,7 +22,7 @@ Engine::Engine() :
     }
 
     context_.audio.SetGlobalVolume(gConfig.globalVolume);
-    context_.scenes.ChangeScene("Clicker");
+    context_.scenes.ChangeScene("Menu");
 
     LOG_INFO("Window created");
 }

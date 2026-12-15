@@ -1,0 +1,41 @@
+// Copyright (c) 2025 Adel Hales
+
+#pragma once
+
+#include "Scene/Scene.h"
+
+namespace Menu
+{
+    const std::array BUTTONS_NAMES =
+    {
+        "Bounce", "Clicker"
+    };
+
+    const int BUTTONS_PER_ROW = 4;
+    const float BUTTONS_PADDING_RATIO = 0.5f;
+
+    const int BUTTON_TEXT_SIZE = 24;
+
+    const int CONTROLS_TEXT_SIZE = 30;
+
+    const float MUSIC_VOLUME = 5;
+    const float MUSIC_PITCH = 1;
+
+    const sf::Color BUTTON_COLOR(150, 150, 225);
+    const sf::Color BUTTON_HOVERED_COLOR(sf::Color::Cyan);
+    const sf::Color BUTTON_TEXT_COLOR(sf::Color::Black);
+    const sf::Color CONTROLS_TEXT_COLOR(175, 175, 175);
+    const sf::Color CONTROLS_BACKGROUND_COLOR(0, 0, 0, 225);
+
+    const std::string BUTTON_TEXTURE_FILENAME = "Button.png";
+    const std::string MUSIC_FILENAME = "Music.mp3";
+
+    const std::array CONTROLS_TEXTS =
+    {
+        R"(Bounce
+            Move: Left + Right Arrow / Joystick)",
+        
+        R"(Clicker
+            Hit: Mouse Left / Gamepad South)"
+    };
+}
