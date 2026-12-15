@@ -12,6 +12,7 @@
 #include "Breakout.h"
 #include "FlappyBird.h"
 #include "SpaceInvaders.h"
+#include "Puzzle.h"
 
 namespace SceneFactory
 {
@@ -31,6 +32,7 @@ namespace SceneFactory
         scenes.emplace("Breakout", std::make_unique<Breakout::Game>(context));
         scenes.emplace("Flappy Bird", std::make_unique<FlappyBird::Game>(context));
         scenes.emplace("Space Invaders", std::make_unique<SpaceInvaders::Game>(context));
+        scenes.emplace("Puzzle", std::make_unique<Puzzle::Game>(context));
 
         return scenes;
     }
