@@ -7,6 +7,7 @@
 #include "TicTacToe.h"
 #include "Minesweeper.h"
 #include "Runner.h"
+#include "Tetris.h"
 
 namespace SceneFactory
 {
@@ -21,6 +22,7 @@ namespace SceneFactory
         scenes.emplace("Tic Tac Toe", std::make_unique<TicTacToe::Game>(context));
         scenes.emplace("Minesweeper", std::make_unique<Minesweeper::Game>(context));
         scenes.emplace("Runner", std::make_unique<Runner::Game>(context));
+        scenes.emplace("Tetris", std::make_unique<Tetris::Game>(context));
 
         return scenes;
     }
