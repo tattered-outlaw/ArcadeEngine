@@ -8,7 +8,7 @@ namespace Menu
 {
     const std::array BUTTONS_NAMES =
     {
-        "Bounce", "Clicker", "Memory Card", "Tic Tac Toe", "Minesweeper", "Runner", "Tetris", "Pong", "Breakout"
+        "Bounce", "Clicker", "Memory Card", "Tic Tac Toe", "Minesweeper", "Runner", "Tetris", "Pong", "Breakout", "Flappy Bird"
     };
 
     const int BUTTONS_PER_ROW = 4;
@@ -63,6 +63,9 @@ namespace Menu
             Move: W / S / Stick Y)",
 
         R"(Breakout
-            Move: Mouse X / Stick X)"
+            Move: Mouse X / Stick X)",
+
+        R"(Flappy Bird
+            No controls - AI plays)"
     };
 }
