@@ -1,6 +1,7 @@
 ﻿#include "Scene/SceneFactory.h"
 
 #include "Bounce.h"
+#include "Clicker.h"
 
 namespace SceneFactory
 {
@@ -9,6 +10,7 @@ namespace SceneFactory
         Scenes scenes;
 
         scenes.emplace("Bounce", std::make_unique<Bounce::Game>(context));
+        scenes.emplace("Clicker", std::make_unique<Clicker::Game>(context));
 
         return scenes;
     }
